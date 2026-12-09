@@ -1,0 +1,22 @@
+# Locally-managed tunnel config, for running cloudflared and the server
+# directly on the host instead of with compose.yaml.
+#
+#   cloudflared tunnel login
+#   cloudflared tunnel create mcp
+#   cloudflared tunnel route dns mcp mcp.example.com
+#   cloudflared tunnel --config cloudflared/config.yml run mcp
+tunnel: <TUNNEL-UUID>
+credentials-file: /home/<you>/.cloudflared/<TUNNEL-UUID>.json
+
+ingress:
+  - hostname: mcp.example.com
+    service: http://127.0.0.1:8000
+    # Optional second check: cloudflared itself rejects requests without a
+    # valid Access JWT for this application before they reach the server.
+    # originRequest:
+    #   access:
+    #     required: true
+    #     teamName: myteam          # the "myteam" in myteam.cloudflareaccess.com
+    #     audTag:
+    #       - <AUD-TAG>
+  - service: http_status:404

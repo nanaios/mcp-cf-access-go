@@ -1,0 +1,14 @@
+# binaries
+/server
+/server.exe
+/bin/
+*.exe
+
+# local config and secrets
+.env
+cloudflared/config.yml
+cloudflared/*.json
+
+# editors
+.vscode/
+.idea/

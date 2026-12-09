@@ -1,0 +1,25 @@
+# MCP server + cloudflared (remotely-managed tunnel).
+#
+# In the Cloudflare dashboard, give the tunnel a public hostname
+# (e.g. mcp.example.com) whose service is  http://mcp:8000
+# Then: cp .env.example .env, fill it in, and run  docker compose up -d --build
+services:
+  mcp:
+    build: .
+    restart: unless-stopped
+    environment:
+      LISTEN_ADDR: 0.0.0.0:8000
+      CF_ACCESS_TEAM_DOMAIN: ${CF_ACCESS_TEAM_DOMAIN:?set CF_ACCESS_TEAM_DOMAIN in .env}
+      CF_ACCESS_AUD: ${CF_ACCESS_AUD:?set CF_ACCESS_AUD in .env}
+      ALLOWED_EMAILS: ${ALLOWED_EMAILS:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    # No published ports: only cloudflared, on the compose network, reaches it.
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    depends_on:
+      - mcp
