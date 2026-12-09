@@ -123,3 +123,7 @@ go test ./...
 - [Claude: Build an MCP server for Claude](https://claude.com/docs/connectors/building/index.md)
 - [Cloudflare: Managed OAuth](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/)
 - [Cloudflare: Secure MCP servers with Access](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/secure-mcp-servers/)
+
+## ライセンス
+
+[MIT](LICENSE)
